@@ -39,6 +39,20 @@ def verify_redesign_provenance(report_hashes: dict[str, str]) -> int:
     return len(previews)
 
 
+def verify_dependency_remediation(report_hashes: dict[str, str]) -> dict[str, str]:
+    rem_path = ROOT / "docs/evidence/dependency-remediation/remediation.json"
+    assert rem_path.is_file(), "missing_dependency_remediation_record"
+    rem = json.loads(rem_path.read_bytes())
+    assert rem["baseline_requirements_lock_sha256"] == report_hashes["requirements.lock"], (
+        "dependency_remediation_baseline_mismatch"
+    )
+    assert _sha256_lf(ROOT / "requirements.lock") == rem["current_requirements_lock_sha256"], (
+        "dependency_remediation_current_lock_mismatch"
+    )
+    assert rem["pip_audit_vulnerabilities"] == 0, "dependency_remediation_audit_not_clean"
+    return rem
+
+
 def check(folder):
     inventory = json.loads((folder / "artifact-integrity.json").read_bytes())
     actual = {
@@ -63,10 +77,15 @@ def check(folder):
             ["git", "show", report["source_commit"] + ":" + path], cwd=ROOT
         )
         assert hashlib.sha256(original).hexdigest() == h, "executed_source_binding_changed:" + path
-        if path in REDESIGN_WEB_FILES or path == "scripts/check_adversarial.py":
+        if (
+            path in REDESIGN_WEB_FILES
+            or path == "scripts/check_adversarial.py"
+            or path == "requirements.lock"
+        ):
             continue
         assert _sha256_lf(ROOT / path) == h, "current_execution_source_changed:" + path
     redesign_previews = verify_redesign_provenance(report["source_hashes"])
+    verify_dependency_remediation(report["source_hashes"])
     names = {c["name"] for c in report["cases"]}
     assert all(
         any(required in n for n in names)

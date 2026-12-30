@@ -1,0 +1,27 @@
+{
+  "baseline_commit": "05ec1a91ceb6f34e72406e979a942ab060f0bfed",
+  "baseline_requirements_lock_sha256": "4f441d6a25218ba9433fbcf5813cbcffa8939ef021c2cea84578bfe16e701ef5",
+  "current_requirements_lock_sha256": "2cfe91617bee9fb3e64f0b90d0cfd145cfdb2508141bc5a4f72c7a05a28bc69c",
+  "patched_packages": {
+    "filelock": {
+      "from": "4.2.4",
+      "to": "4.3.0",
+      "advisories_resolved": 30
+    },
+    "opentelemetry-api": {
+      "from": "1.45.1",
+      "to": "1.45.2",
+      "advisories_resolved": 1,
+      "cve": "CVE-2026-126360"
+    },
+    "sqlparse": {
+      "from": "0.6.0",
+      "to": "0.6.1",
+      "advisories_resolved": 1,
+      "cve": "CVE-2026-112307"
+    }
+  },
+  "pip_audit_command": "python -m pip_audit -r requirements.lock --no-deps --disable-pip --strict",
+  "pip_audit_vulnerabilities": 0,
+  "historical_evidence_preserved": true
+}
