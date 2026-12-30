@@ -2,6 +2,12 @@
 
 The separate acceptance driver executed **25 PostgreSQL/HTTP adversarial cases**, alongside the existing **65-test regression** and fresh **47-check browser acceptance**. This is independently observed local execution with synthetic source/receiver contracts, not native Salesforce, Stripe or NetSuite, an external human audit or production acceptance.
 
+## Current operator console presentation
+
+![Modernized Order-to-Cash Control Ledger — Financial Overview](../../evidence/console-redesign/after-overview-1440.png)
+
+*Current presentation captures of the modernized operator console against verified synthetic fixture state ([full before/after gallery & provenance](../console-redesign/README.md)): [Operations & Recovery](../console-redesign/after-operations-1440.png) · [Source Lineage](../console-redesign/after-lineage-1440.png) · [Audit Trail](../console-redesign/after-audit-1440.png) · [Mobile 390px](../console-redesign/after-mobile-overview-390.png) · [Mobile 320px](../console-redesign/after-mobile-overview-320.png). Historical acceptance screenshots under `browser-run01/` remain preserved byte-for-byte below.*
+
 ## Executed source and results
 
 - [Adversarial result and exact source bindings](run01/acceptance.json), with [individual observations](run01/cases/environment.json) and [artifact inventory](run01/artifact-integrity.json). All 25 cases passed with zero failures, errors or skips. The executed checkpoint is `05ec1a91ceb6f34e72406e979a942ab060f0bfed`.

@@ -1,0 +1,28 @@
+{
+  "scope": "Presentation-only Order-to-Cash Audit & Exception Desk redesign for Enterprise Revenue Integrity Platform; all historical docs/evidence/** artifacts remain preserved byte-for-byte.",
+  "baseline_revision": "15f89a341c68b3c21614319c7e69fb4af9ad2e4c",
+  "baseline_web_sha256": {
+    "web/index.html": "9c1d8bf190d7a5535584fc30b2b80904b0ff21d88e129f24587e116dae13c743",
+    "web/app.css": "a1a7a7a38d8e076afdcc42739dc22f6a9ee68a5271fd9af03a99c46e129e72b8",
+    "web/app.js": "7d10a74943ae8b0cf835dd2e6d0ffd84e55c8194120ad7913f9760f4bfd77fac"
+  },
+  "current_web_sha256": {
+    "web/index.html": "d0b8913340ee485ab7b72acbdb4af8a5d7e3dbb62906459583bfb36117c6bec4",
+    "web/app.css": "10f61cf01f436479ef57b0ce0e3788103e98c475811979570dcca6a26e74d4b7",
+    "web/app.js": "c86799da6387e427548659b4ac41f35959f3d2f6819c513c1d91ae91a8b6e6ec"
+  },
+  "a11y_wcag21aa_states_passed": 7,
+  "responsive_states_passed": 20,
+  "preview_sha256": {
+    "docs/evidence/console-redesign/after-audit-1440.png": "29907a89f8e8e7d1fd85eeb5ee76e75c13ea13db61f7fdbbff1166cdbac6f8a0",
+    "docs/evidence/console-redesign/after-lineage-1440.png": "ac5df6eee4090a55b44578661fd5424deeb8eb7a20e86e03a29ac40a2765db52",
+    "docs/evidence/console-redesign/after-login-1440.png": "75772c9ab38adbc90bd6f6621918ceda4add03bee17c1bc3a3abf9d23d7bb64c",
+    "docs/evidence/console-redesign/after-mobile-overview-320.png": "558f54883c9a94bfcb8a8b55e44671358336ff1cfc1a582397c3729b239f5863",
+    "docs/evidence/console-redesign/after-mobile-overview-390.png": "ffaed43531ea4f076e5b59c13714c4174763ef7838702ea0fe412c5c443ec1ca",
+    "docs/evidence/console-redesign/after-operations-1440.png": "fc0f66b6a43be173ff1c7b14cee6205ca4c0cd3cd1d7adb3fa4ce225251b8634",
+    "docs/evidence/console-redesign/after-overview-1440.png": "99303ea2d863565bc55546b8a617318d488136130692bab9d4fd29b58bff7bee",
+    "docs/evidence/console-redesign/before-login-1440.png": "70e45671a1053b28f938c8406f2724e9244b80d6f5354d77873d89571a216fff",
+    "docs/evidence/console-redesign/before-operations-1440.png": "12f9c744257f8c6b33bf980199e786dd22cbe2bca3ba18c87fc0c318135e1018",
+    "docs/evidence/console-redesign/before-overview-1440.png": "676415bf7b756dd95ccf5ef80c859f303febc677474e6a53ab51deaee8643a26"
+  }
+}
