@@ -24,7 +24,9 @@ Use `operator` to propose and `approver` to decide. Startup runs the actual Post
 
 [Executed Docker acceptance, recovery evidence and fresh screenshots](docs/evidence/portable/README.md).
 
-![Actual packaged reconciliation console](docs/evidence/portable/compose-run02/browser/console-overview.png)
+![Modernized Order-to-Cash Audit & Reconciliation Console](docs/evidence/console-redesign/after-overview-1440.png)
+
+*Fresh presentation capture of the modernized operator console ([before/after gallery & provenance](docs/evidence/console-redesign/README.md)). Historical Docker acceptance capture preserved byte-for-byte: [compose-run02 reconciliation screenshot](docs/evidence/portable/compose-run02/browser/console-overview.png).*
 
 ## Follow the difference
 

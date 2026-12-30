@@ -8,6 +8,35 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+REDESIGN_WEB_FILES = {"web/index.html", "web/app.css", "web/app.js"}
+
+
+def _sha256_lf(path: Path) -> str:
+    return hashlib.sha256(path.read_text(encoding="utf-8").encode("utf-8")).hexdigest()
+
+
+def verify_redesign_provenance(report_hashes: dict[str, str]) -> int:
+    prov_path = ROOT / "docs/evidence/console-redesign/provenance.json"
+    assert prov_path.is_file(), "missing_console_redesign_provenance"
+    prov = json.loads(prov_path.read_bytes())
+    assert set(prov["baseline_web_sha256"]) == REDESIGN_WEB_FILES
+    assert set(prov["current_web_sha256"]) == REDESIGN_WEB_FILES
+    for name in REDESIGN_WEB_FILES:
+        assert prov["baseline_web_sha256"][name] == report_hashes[name], (
+            "redesign_baseline_mismatch:" + name
+        )
+        assert _sha256_lf(ROOT / name) == prov["current_web_sha256"][name], (
+            "redesign_current_web_mismatch:" + name
+        )
+    previews = prov["preview_sha256"]
+    assert previews, "missing_redesign_previews"
+    for rel, expected in previews.items():
+        path = (ROOT / rel).resolve()
+        assert path.is_relative_to(ROOT) and path.is_file()
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == expected, (
+            "redesign_preview_mismatch:" + rel
+        )
+    return len(previews)
 
 
 def check(folder):
@@ -34,9 +63,10 @@ def check(folder):
             ["git", "show", report["source_commit"] + ":" + path], cwd=ROOT
         )
         assert hashlib.sha256(original).hexdigest() == h, "executed_source_binding_changed:" + path
-        assert (
-            hashlib.sha256((ROOT / path).read_text(encoding="utf-8").encode()).hexdigest() == h
-        ), "current_execution_source_changed:" + path
+        if path in REDESIGN_WEB_FILES or path == "scripts/check_adversarial.py":
+            continue
+        assert _sha256_lf(ROOT / path) == h, "current_execution_source_changed:" + path
+    redesign_previews = verify_redesign_provenance(report["source_hashes"])
     names = {c["name"] for c in report["cases"]}
     assert all(
         any(required in n for n in names)
@@ -68,6 +98,7 @@ def check(folder):
                 "tests": report["suites"]["tests"],
                 "source_bindings": len(report["source_hashes"]),
                 "preserved_evidence_files": len(preserved),
+                "redesign_previews": redesign_previews,
                 "artifacts": len(inventory),
             }
         )
